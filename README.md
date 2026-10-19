@@ -1,96 +1,25 @@
 # 轻文献（JustRead）
 
-面向 macOS 的本地文献管理与阅读应用，把论文 PDF、阅读笔记、分类标签和论文关联放在同一个文献库中。
+macOS 本地文献管理与阅读应用。
 
-[下载 macOS 版](https://github.com/zju-SWJ/JustRead_Public/releases/latest) · [下载 Chrome 导入插件](https://github.com/zju-SWJ/JustRead_Public/raw/refs/heads/main/JustReadChromeExtension.zip) · [问题反馈](https://github.com/zju-SWJ/JustRead_Public/issues)
+[下载 DMG](https://github.com/zju-SWJ/JustRead_Public/releases/latest) · [Chrome 导入插件](https://github.com/zju-SWJ/JustRead_Public/raw/refs/heads/main/JustReadChromeExtension.zip) · [更新记录](https://github.com/zju-SWJ/JustRead_Public/releases) · [问题反馈](https://github.com/zju-SWJ/JustRead_Public/issues)
 
-本仓库用于发布轻文献的 DMG 安装包、版本更新说明和 Chrome 导入插件。以下介绍以 DMG 版本为主，具体功能以安装版本为准。
+## 功能
 
-## 主要功能
+- **导入与整理**：本地 PDF、文件夹、arXiv 和网页导入；分类、标签与阅读状态管理。
+- **阅读**：PDF 标注、多标签切换、原文与译文对照、术语悬停释义。
+- **笔记**：论文笔记与独立 Markdown 笔记，支持公式、表格和图片。
+- **检索与关联**：搜索文献信息、笔记和 PDF 正文，以图谱查看论文关系。
+- **AI 辅助**：自配模型服务生成论文分析与推荐；通过 MCP 连接外部 AI 客户端。
 
-| 功能 | 可以做什么 |
-| --- | --- |
-| 文献导入 | 导入本地 PDF、文件夹，以及 arXiv 标识、论文网页或 PDF 链接；也可通过 Chrome 插件发送当前页面 |
-| 文献整理 | 管理论文标题、作者、年份、DOI 等信息，使用分类、标签、阅读状态和归档整理文献 |
-| PDF 阅读 | 在应用内阅读和标注 PDF，在多个论文标签间切换，查看原文、译文或双栏对照 |
-| Markdown 笔记 | 编写论文笔记和独立笔记，使用公式、表格和图片记录阅读内容 |
-| 搜索与关联 | 搜索文献信息、笔记和可提取的 PDF 正文，建立论文关联并通过图谱查看关系 |
-| 术语库 | 保存术语及释义，在原文阅读时悬停查看 |
-| AI 辅助 | 配置自己的模型服务，生成论文分析与文献推荐，预览后选择应用结果 |
-| MCP 接入 | 让支持 MCP 的外部 AI 客户端查询文献、读取正文与笔记，并通过应用提交修改 |
+## 安装
 
-## 下载与安装
+需要 **macOS 14+**。从 [Releases](https://github.com/zju-SWJ/JustRead_Public/releases/latest) 下载 `JustRead.dmg`，将轻文献拖入“应用程序”。首次启动时选择文献库文件夹。
 
-系统要求：macOS 14 或更高版本。
+## Chrome 插件
 
-1. 打开 [最新 Release](https://github.com/zju-SWJ/JustRead_Public/releases/latest)，在 **Assets** 中下载 `JustRead.dmg`。
-2. 打开 DMG，将“轻文献”拖入“应用程序”文件夹。
-3. 从“应用程序”中启动轻文献，选择用于保存文献库的文件夹。
+1. 下载并解压插件。
+2. 打开 `chrome://extensions`，开启“开发者模式”。
+3. 点击“加载已解压的扩展程序”，选择包含 `manifest.json` 的 `JustReadChromeExtension` 文件夹。
 
-Release 中的 `appcast.xml` 用于应用更新，普通安装只需下载 DMG；GitHub 自动生成的 `Source code` 压缩包不是应用安装包。
-
-历史版本和各版本更新说明见 [Releases](https://github.com/zju-SWJ/JustRead_Public/releases)。
-
-## 开始使用
-
-1. **建立文献库**：首次启动时选择文献库文件夹；已有文献库可直接选择其所在目录。
-2. **导入论文**：通过导入入口选择本地 PDF 或文件夹，也可粘贴 arXiv 标识、论文网页或 PDF 链接。网页能否导入取决于页面能否解析出可访问的 PDF；失败时可先手动下载 PDF，再从本地导入。
-3. **整理信息**：检查导入后的标题、作者等元数据，为论文添加分类、标签和阅读状态。
-4. **阅读与记录**：打开 PDF，在阅读器中标注，并在论文笔记中记录问题、方法和结论。跨论文的想法可以写入独立笔记。
-5. **按需接入 AI**：需要应用内分析时配置模型服务；需要外部 AI 客户端协作文献时配置 MCP。
-
-本地 PDF 阅读、整理和笔记无需配置模型 API Key。
-
-## Chrome 导入插件
-
-插件将当前标签页的链接发送给轻文献，由应用完成解析和导入。
-
-### 安装插件
-
-1. [下载插件 ZIP](https://github.com/zju-SWJ/JustRead_Public/raw/refs/heads/main/JustReadChromeExtension.zip) 并解压。
-2. 在 Chrome 地址栏输入 `chrome://extensions`，打开扩展程序管理页面。
-3. 开启右上角的“开发者模式”，点击“加载已解压的扩展程序”。
-4. 选择包含 `manifest.json` 的 `JustReadChromeExtension` 文件夹，而非 ZIP 文件或 `__MACOSX` 文件夹。
-5. 按需将“导入到轻文献”固定到浏览器工具栏。
-
-### 导入当前页面
-
-先安装并启动一次轻文献，完成文献库选择。浏览论文页面或 PDF 链接时，点击“导入到轻文献”；若浏览器询问是否打开轻文献，允许后回到应用查看导入进度与结果。
-
-插件使用 `justread://import` 链接唤起应用。它发送当前页面 URL，不会传递浏览器的登录状态；需要登录或受访问限制的 PDF，可能需要先手动下载再导入。
-
-## AI 与 MCP
-
-### 应用内 AI
-
-DMG 版本可在设置中配置模型服务、接口地址、模型和 API Key，用于论文分析与推荐。是否支持所选模型及 PDF 输入方式，取决于服务商接口；调用费用按所配置服务商的规则计算。
-
-AI 生成结果会进入预览，确认后才应用到文献库。建议核对论文信息、笔记内容和推荐来源。
-
-### 外部 AI 客户端
-
-在轻文献设置的 MCP 页面查看当前安装位置与文献库对应的启动命令和参数，并填入所用客户端的 MCP 配置。优先使用应用显示的配置，避免手动写死路径。
-
-MCP 可以查询论文、读取 PDF 正文和笔记、管理分类标签等。修改请求交给轻文献保存；可在设置中选择自动应用普通写入，删除、清空、替换原文或覆盖已有译文等操作仍需人工确认。
-
-接入 MCP 本身无需在轻文献中配置模型 API Key；外部客户端所需的账号或模型服务由该客户端配置。
-
-## 数据与备份
-
-文献库保存在你选择的本地文件夹中，包含 PDF、译文、Markdown 笔记及数据库等文件。备份时应保留完整文献库目录，包括隐藏的 `.db` 目录；只复制 PDF 无法保留全部分类、标签和关联信息。
-
-使用在线元数据、网页导入或 AI 功能时，相应请求会访问外部服务。启用 AI 分析或通过外部 AI 客户端读取文献前，请确认所配置服务对论文和笔记内容的处理方式。
-
-## 常见问题
-
-**网页或插件导入失败怎么办？** 先确认应用已完成文献库选择，再查看应用内的导入结果。若页面无法解析、PDF 需要登录或网络无法访问，可手动下载 PDF 后导入。
-
-**为什么正文搜索没有找到内容？** 正文搜索依赖应用建立的本地索引，首次导入后需要等待索引完成；扫描图片等无法直接提取文字的 PDF 不保证可搜索。
-
-**如何使用译文对照？** 先为论文关联译文 PDF，再切换阅读器的译文或对照模式。译文文件需要另行准备。
-
-## 问题反馈
-
-请在 [Issues](https://github.com/zju-SWJ/JustRead_Public/issues) 提交问题或建议。报告问题时，尽量提供轻文献版本、macOS 版本、复现步骤、预期与实际表现，以及必要截图；导入问题可附可公开访问的论文链接。
-
-请勿在公开 Issue 中粘贴 API Key、私人笔记或不宜公开的文献内容。
+在论文页面或 PDF 页面点击“导入到轻文献”，即可发送当前链接到应用。
